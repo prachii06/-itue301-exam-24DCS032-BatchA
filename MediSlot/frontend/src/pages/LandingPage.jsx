@@ -61,17 +61,22 @@ export default function LandingPage() {
       <section className="hero-section">
         <div className="container hero-grid">
           <div className="hero-content">
-            <span className="eyebrow">MediSlot Clinic Platform</span>
-            <h1 className="hero-title">Care, Without the Wait.</h1>
+            <span className="hero-eyebrow">
+              <span className="eyebrow-dot" aria-hidden="true" />
+              MediSlot Clinic Platform
+            </span>
+            <h1 className="hero-title">
+              Care, <span className="hero-title-accent">Without</span> the Wait.
+            </h1>
             <p className="hero-subtitle">
               Book verified specialists in seconds, choose between in-clinic or video
               consultations, and track your visit in real time.
             </p>
             <div className="hero-actions">
-              <Link to="/book" className="btn btn-primary btn-lg">
-                Book an Appointment
+              <Link to="/book" className="btn btn-primary btn-pill btn-lg">
+                Book an Appointment →
               </Link>
-              <Link to="/login" className="btn btn-outline btn-lg">
+              <Link to="/login" className="btn btn-outline btn-pill btn-lg">
                 Sign In to Portal
               </Link>
             </div>
@@ -97,6 +102,27 @@ export default function LandingPage() {
               alt="Doctor consulting with a patient in a calm, sunlit MediSlot clinic room"
               className="hero-image"
             />
+
+            <div className="hero-float-card hero-float-top">
+              <span className="float-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M12 21s-7-4.35-9.5-8.5C.5 9.2 2.4 5 6.2 5c2.1 0 3.7 1.1 4.8 2.6C12.1 6.1 13.7 5 15.8 5 19.6 5 21.5 9.2 19.5 12.5 17 16.65 12 21 12 21z" />
+                </svg>
+              </span>
+              <div>
+                <strong>Compassionate Care</strong>
+                <span>Every Step of the Way</span>
+              </div>
+            </div>
+
+            <div className="hero-float-card hero-float-bottom">
+              <span className="float-label">Next Available Slot</span>
+              <strong>Dr. Ananya Sharma</strong>
+              <span className="float-meta">General Physician · 09:00 AM</span>
+              <Link to="/book" className="btn btn-primary btn-pill btn-sm" style={{ marginTop: '0.5rem' }}>
+                Confirm Slot →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
