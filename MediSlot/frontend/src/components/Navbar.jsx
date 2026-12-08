@@ -58,11 +58,11 @@ export default function Navbar() {
         <div className="navbar-actions">
           {!user ? (
             <>
-              <Link to="/login" className="btn btn-outline btn-sm">
-                Sign In
+              <Link to="/login" className="nav-link">
+                Log in
               </Link>
-              <Link to="/book" className="btn btn-primary btn-sm">
-                Book Now
+              <Link to="/book" className="btn btn-primary btn-pill btn-sm">
+                Book an Appointment →
               </Link>
             </>
           ) : (
@@ -70,7 +70,7 @@ export default function Navbar() {
               <span className="user-pill">
                 {user.name} · {role}
               </span>
-              <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
+              <button type="button" className="btn btn-outline btn-pill btn-sm" onClick={handleLogout}>
                 Logout
               </button>
             </div>
