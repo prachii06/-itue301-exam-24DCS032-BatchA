@@ -34,3 +34,16 @@ MediSlot is a full-stack Clinic Appointment Booking System built with React, Vit
 - **Frontend (development):** `npm run dev` (runs `vite`)
 - **Frontend (build):** `npm run build`
 
+## Performance Evidence (Task 2 – Lazy Loading)
+
+| Build | Main JS bundle size |
+| --- | --- |
+| Before lazy loading (eager import) | `186.36 kB` (`59.31 kB` gzip) |
+| After lazy loading (`React.lazy` + `Suspense`) | `186.12 kB` (`59.59 kB` gzip) + `DoctorPanel` chunk `1.42 kB` (`0.57 kB` gzip) |
+
+### Chrome DevTools Slow 3G Verification Steps
+1. Run `npm run preview` (or `npm run dev`) in `MediSlot/frontend`.
+2. Open Chrome DevTools → **Network** tab, set throttling to **Slow 3G**, and check **Disable cache**.
+3. Log in as a **Doctor** on `/login` and navigate to `/doctor`.
+4. Observe that `DoctorPanel-*.js` is downloaded only when `/doctor` is opened, while `"Loading doctor tools..."` is displayed during the fetch.
+
