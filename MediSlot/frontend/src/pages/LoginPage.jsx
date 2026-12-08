@@ -1,27 +1,41 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { loginUser } from '../services/api';
 
 export default function LoginPage() {
-  const [name, setName] = useState('');
-  const [selectedRole, setSelectedRole] = useState('patient');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+
   const { login } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const successMessage = location.state?.message || '';
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const displayName = name.trim() || (selectedRole === 'doctor' ? 'Dr. Ananya Sharma' : 'Aarav Patel');
+    setError('');
+    setSubmitting(true);
 
-    login({
-      user: { name: displayName },
-      token: 'temp-frontend-token',
-      role: selectedRole,
-    });
+    try {
+      const data = await loginUser({ email, password });
+      login({
+        user: data.user,
+        token: data.token,
+        role: data.user.role,
+      });
 
-    if (selectedRole === 'doctor') {
-      navigate('/doctor');
-    } else {
-      navigate('/my-appointments');
+      if (data.user.role === 'doctor') {
+        navigate('/doctor');
+      } else {
+        navigate('/my-appointments');
+      }
+    } catch (err) {
+      setError(err.message || 'Invalid email or password');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -29,40 +43,60 @@ export default function LoginPage() {
     <section className="page-container auth-page">
       <div className="card auth-card">
         <div className="auth-header">
+          <span className="eyebrow">Portal Access</span>
           <h1>Welcome to MediSlot</h1>
           <p className="subtitle">Sign in to manage your clinic appointments</p>
         </div>
 
+        {successMessage && (
+          <div className="alert-success" role="status" style={{ marginBottom: '1rem', marginTop: 0 }}>
+            {successMessage}
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="form-stack">
           <div className="form-group">
-            <label htmlFor="name">Full Name</label>
+            <label htmlFor="email">Email Address</label>
             <input
-              id="name"
-              type="text"
-              placeholder={selectedRole === 'doctor' ? 'Dr. Ananya Sharma' : 'Aarav Patel'}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="role">Role</label>
-            <select
-              id="role"
-              value={selectedRole}
-              onChange={(e) => setSelectedRole(e.target.value)}
-            >
-              <option value="patient">Patient</option>
-              <option value="doctor">Doctor</option>
-            </select>
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
           </div>
 
-          <button type="submit" className="btn btn-primary btn-full">
-            Continue as {selectedRole === 'doctor' ? 'Doctor' : 'Patient'}
+          <button type="submit" className="btn btn-primary btn-full" disabled={submitting}>
+            {submitting ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
+
+        {error && (
+          <div className="alert-error" role="alert">
+            {error}
+          </div>
+        )}
+
+        <p className="subtitle" style={{ marginTop: '1.25rem', textAlign: 'center', fontSize: '0.9rem' }}>
+          New patient?{' '}
+          <Link to="/signup" style={{ color: 'var(--teal-deep)', fontWeight: 600 }}>
+            Create an Account
+          </Link>
+        </p>
       </div>
     </section>
   );
 }
-

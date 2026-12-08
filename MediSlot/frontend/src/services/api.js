@@ -26,6 +26,20 @@ async function request(endpoint, { method = 'GET', body, token } = {}) {
   return data;
 }
 
+export function registerUser(payload) {
+  return request('/v1/auth/register', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
+export function loginUser(payload) {
+  return request('/v1/auth/login', {
+    method: 'POST',
+    body: payload,
+  });
+}
+
 export function getDoctors(token) {
   return request('/v1/doctors', { token });
 }

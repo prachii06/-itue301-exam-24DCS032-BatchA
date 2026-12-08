@@ -499,6 +499,9 @@ h1, h2, h3 {
 }
 
 .form-group input[type='text'],
+.form-group input[type='email'],
+.form-group input[type='tel'],
+.form-group input[type='password'],
 .form-group input[type='date'],
 .form-group select {
   padding: 0.65rem 0.8rem;
